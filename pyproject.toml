@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ats-resume-generator"
+version = "1.0.0"
+description = "Generate ATS-optimized resumes with scoring, job matching, and multi-format export. Land your dream job."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Sanjay S", email = "sanjaysundarmurthy@gmail.com"}]
+keywords = [
+    "resume", "ats", "job", "career", "cv", "pdf",
+    "generator", "optimizer", "cli", "interview",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "reportlab>=4.0",
+    "python-docx>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+ats-resume = "ats_resume_generator.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/SanjaySundarMurthy/ats-resume-generator"
+Repository = "https://github.com/SanjaySundarMurthy/ats-resume-generator"
+Issues = "https://github.com/SanjaySundarMurthy/ats-resume-generator/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"ats_resume_generator/templates/roles.py" = ["E501"]
+"ats_resume_generator/optimizer/action_verbs.py" = ["E501"]
+"ats_resume_generator/scoring/keywords.py" = ["E501"]
+"ats_resume_generator/demo.py" = ["E501"]
+"ats_resume_generator/generators/html.py" = ["E501"]
+"tests/conftest.py" = ["E501"]
