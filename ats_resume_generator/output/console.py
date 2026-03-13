@@ -214,8 +214,9 @@ def render_template_list(templates: list[tuple[str, str]]) -> None:
 
 def render_banner() -> None:
     """Render the ATS Resume Generator banner."""
+    from ats_resume_generator import __version__
     console.print(Panel(
-        "[bold cyan]📄 ATS Resume Generator[/bold cyan] v1.0.0\n"
+        f"[bold cyan]📄 ATS Resume Generator[/bold cyan] v{__version__}\n"
         "[dim]Generate ATS-optimized resumes that land interviews[/dim]",
         border_style="cyan",
         padding=(0, 2),

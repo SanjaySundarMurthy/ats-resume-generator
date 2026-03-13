@@ -24,7 +24,7 @@ console = Console()
 
 
 @click.group()
-@click.version_option(version="1.0.0", prog_name="ats-resume")
+@click.version_option(version="1.1.0", prog_name="ats-resume")
 def cli():
     """📄 ATS Resume Generator — Generate resumes that land jobs."""
     pass
@@ -49,7 +49,8 @@ def init(template: str, output: str):
 
 
 @cli.command()
-@click.option("--input", "-i", "input_file", default=None, help="Resume YAML file")
+@click.option("--input", "-i", "input_file", default=None,
+              help="Resume file (YAML, PDF, DOCX, TXT, MD, HTML)")
 @click.option("--format", "-f", "formats", multiple=True,
               type=click.Choice(["pdf", "docx", "md", "html", "txt", "all"]),
               default=["pdf"], help="Output format(s)")
@@ -108,7 +109,8 @@ def generate(input_file: str | None, formats: tuple[str, ...], output_dir: str,
 
 
 @cli.command()
-@click.option("--input", "-i", "input_file", default=None, help="Resume YAML file")
+@click.option("--input", "-i", "input_file", default=None,
+              help="Resume file (YAML, PDF, DOCX, TXT, MD, HTML)")
 @click.option("--demo", is_flag=True, help="Score demo resume")
 def score(input_file: str | None, demo: bool):
     """Score your resume for ATS compatibility (0-100)."""
@@ -121,11 +123,12 @@ def score(input_file: str | None, demo: bool):
         try:
             resume = parse_resume_file(input_file)
             console.print(f"\n[green]📋 Loaded:[/green] {input_file}")
-        except (FileNotFoundError, ValueError) as e:
+        except (FileNotFoundError, ValueError, ImportError) as e:
             console.print(f"\n[red]Error:[/red] {e}")
-            raise SystemExit( 1)
+            raise SystemExit(1)
     else:
         console.print("\n[red]Error:[/red] Specify --input or --demo")
+        console.print("[dim]  Supports: YAML, PDF, DOCX, TXT, MD, HTML[/dim]")
         raise SystemExit(1)
 
     result = score_resume(resume)
@@ -133,7 +136,8 @@ def score(input_file: str | None, demo: bool):
 
 
 @cli.command(name="match")
-@click.option("--input", "-i", "input_file", required=True, help="Resume YAML file")
+@click.option("--input", "-i", "input_file", required=True,
+              help="Resume file (YAML, PDF, DOCX, TXT, MD, HTML)")
 @click.option("--job", "-j", "job_file", required=True, help="Job description text file")
 def match_cmd(input_file: str, job_file: str):
     """Match your resume against a job description."""
@@ -143,7 +147,7 @@ def match_cmd(input_file: str, job_file: str):
 
     try:
         resume = parse_resume_file(input_file)
-    except (FileNotFoundError, ValueError) as e:
+    except (FileNotFoundError, ValueError, ImportError) as e:
         console.print(f"\n[red]Error:[/red] {e}")
         raise SystemExit(1)
 
