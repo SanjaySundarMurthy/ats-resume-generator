@@ -1,4 +1,4 @@
-# 📄 ATS Resume Generator
+﻿# 📄 ATS Resume Generator
 
 [![PyPI version](https://badge.fury.io/py/ats-resume-generator.svg)](https://pypi.org/project/ats-resume-generator/)
 [![Python](https://img.shields.io/pypi/pyversions/ats-resume-generator.svg)](https://pypi.org/project/ats-resume-generator/)
@@ -323,7 +323,7 @@ pytest tests/test_scoring.py -v
 # Clone and install in dev mode
 git clone https://github.com/SanjaySundarMurthy/ats-resume-generator.git
 cd ats-resume-generator
-pip install -e ".[dev]"
+pip install ats-resume-generator
 
 # Run linter
 ruff check .
@@ -353,3 +353,50 @@ MIT License — see [LICENSE](LICENSE) for details.
 <p align="center">
   <b>⭐ Star this repo if it helped you land an interview!</b>
 </p>
+
+
+## 🐳 Docker
+
+Run without installing Python:
+
+```bash
+# Build the image
+docker build -t ats-resume-generator .
+
+# Run
+docker run --rm ats-resume-generator --help
+
+# Example with volume mount
+docker run --rm -v ${PWD}:/workspace ats-resume-generator [command] /workspace
+```
+
+Or pull from the container registry:
+
+```bash
+docker pull ghcr.io/SanjaySundarMurthy/ats-resume-generator:latest
+docker run --rm ghcr.io/SanjaySundarMurthy/ats-resume-generator:latest --help
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Here's how:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'Add amazing feature'`
+4. Push to branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+Please ensure tests pass before submitting:
+
+```bash
+pip install ats-resume-generator
+pytest -v
+ruff check .
+```
+
+## 🔗 Links
+
+- **PyPI**: [https://pypi.org/project/ats-resume-generator/](https://pypi.org/project/ats-resume-generator/)
+- **GitHub**: [https://github.com/SanjaySundarMurthy/ats-resume-generator](https://github.com/SanjaySundarMurthy/ats-resume-generator)
+- **Issues**: [https://github.com/SanjaySundarMurthy/ats-resume-generator/issues](https://github.com/SanjaySundarMurthy/ats-resume-generator/issues)
