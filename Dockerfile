@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir build && python -m build
 FROM python:3.12-slim
 
 LABEL maintainer="ssan" \
-      org.opencontainers.image.source="https://github.com/ssan/ats-resume-generator" \
+      org.opencontainers.image.source="https://github.com/SanjaySundarMurthy/ats-resume-generator" \
       org.opencontainers.image.description="ats-resume-generator - DevOps CLI Tool"
 
 RUN groupadd -r appuser && useradd -r -g appuser appuser
