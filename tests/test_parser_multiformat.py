@@ -4,16 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
-
 from ats_resume_generator.models import ResumeData
 from ats_resume_generator.parser import (
-    _extract_contact,
-    _extract_experience,
-    _extract_skills,
     _extract_certifications,
+    _extract_contact,
     _extract_education,
+    _extract_experience,
     _extract_projects,
+    _extract_skills,
     _parse_lines,
     _split_sections,
     parse_resume_file,
